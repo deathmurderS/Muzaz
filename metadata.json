@@ -1,0 +1,6 @@
+{
+  "name": "Sonicj — Portofolio Pribadi",
+  "description": "Portofolio minimalis dan responsif menampilkan karya pengembangan web, desain UI/UX, rekayasa sistem, tema kustom, dan visual 3D oleh Sonicj.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
