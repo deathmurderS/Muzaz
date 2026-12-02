@@ -63,9 +63,10 @@ export function SideDock({ activeSection, onSelectSection }: SideDockProps) {
       </aside>
 
       {/* Mobile Compact Bottom Navigation Dock */}
+      {/* Mobile Compact Bottom Navigation Dock */}
       <nav
         aria-label="Navigasi seluler"
-        className="fixed inset-x-4 bottom-3 z-40 flex h-14 items-center justify-around rounded-2xl border border-white/[0.08] bg-[#1C1C1E]/95 px-2 shadow-2xl backdrop-blur-md md:hidden"
+        className="fixed inset-x-3 bottom-3 z-40 grid h-14 grid-cols-4 items-center gap-1 rounded-2xl border border-white/[0.08] bg-[#1C1C1E]/95 p-1.5 shadow-2xl backdrop-blur-md md:hidden"
       >
         {DOCK_ITEMS.map((item) => {
           const Icon = item.icon;
@@ -77,7 +78,7 @@ export function SideDock({ activeSection, onSelectSection }: SideDockProps) {
               onClick={() => onSelectSection(item.id)}
               aria-current={isActive ? 'page' : undefined}
               whileTap={{ scale: 0.94 }}
-              className={`relative flex min-h-[44px] min-w-[64px] items-center justify-center gap-1.5 rounded-xl px-3 text-xs font-medium transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2864E8] ${
+              className={`relative flex min-h-[44px] w-full min-w-0 items-center justify-center gap-1 rounded-xl px-1 text-[11px] font-medium transition-colors duration-150 whitespace-nowrap sm:gap-1.5 sm:px-2.5 sm:text-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2864E8] ${
                 isActive ? 'text-white' : 'text-zinc-400 hover:text-zinc-100'
               }`}
             >
@@ -88,8 +89,11 @@ export function SideDock({ activeSection, onSelectSection }: SideDockProps) {
                   className="absolute inset-0 rounded-xl bg-[#2864E8]"
                 />
               )}
-              <Icon className="relative z-10 h-4 w-4 shrink-0" aria-hidden="true" />
-              <span className="relative z-10">{item.label}</span>
+              <Icon
+                className="relative z-10 h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4"
+                aria-hidden="true"
+              />
+              <span className="relative z-10 truncate">{item.label}</span>
             </motion.button>
           );
         })}
